@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+const isoDate = post.data.pubDate.toISOString().split('T')[0];
+---
+
+<BaseLayout title={`${post.data.title} - fwbsite`} description={post.data.description}>
+  <Header variant="blog" />
+
+  <section class="pt-20 pb-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <header class="text-center mb-10">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
+          {post.data.title}
+        </h1>
+
+        <div class="text-lg text-gray-500 space-x-2">
+          <span class="font-medium text-[#4D90B5]">By {post.data.author}</span>
+          <span>&bull;</span>
+          <time datetime={isoDate}>{formattedDate}</time>
+        </div>
+      </header>
+
+      <div class="mb-8">
+        <a href="/blog" class="text-[#4D90B5] hover:text-[#3a6d8e] font-medium transition flex items-center">
+          <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Back to all Posts
+        </a>
+      </div>
+
+      {post.data.image && (
+        <figure class="overflow-hidden mb-8">
+          <img
+            src={post.data.image}
+            alt={post.data.imageAlt ?? post.data.title}
+            class="w-3/4 h-auto object-cover mx-auto"
+          />
+        </figure>
+      )}
+
+      <div class="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-h2:text-3xl prose-h2:font-bold prose-h2:pt-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-gray-200 prose-h3:text-2xl prose-h3:font-semibold prose-h3:text-gray-800 prose-h3:pt-3 prose-a:text-[#4D90B5] hover:prose-a:text-[#3a6d8e]">
+        <Content />
+      </div>
+
+      <div class="pt-10 text-center">
+        <a
+          href={post.data.ctaHref}
+          class="inline-block px-6 py-3 md:px-8 md:py-4 text-sm md:text-base lg:text-lg font-semibold text-white bg-gradient-to-r from-[#78B6D9] to-[#4D90B5] rounded-full shadow-lg hover:scale-105 transition-transform duration-200"
+        >
+          {post.data.ctaText}
+        </a>
+      </div>
+
+      <div class="mt-16 pt-8 border-t border-gray-200">
+        <div class="flex items-center space-x-6 bg-[#E3EEF5] p-6 rounded-xl">
+          <img
+            src="/jonathan_lewis.avif"
+            alt="Author Jonathan Lewis"
+            class="w-20 h-20 rounded-full object-cover flex-shrink-0 shadow-md"
+          />
+          <div>
+            <h4 class="text-xl font-bold text-gray-900 mb-1">About the Author</h4>
+            <p class="text-gray-700 text-sm">
+              Jonathan Lewis is the founder of fwbsite and a dedicated church leader. He created fwbsite to simplify web hosting for FWB churches, allowing them to focus on ministry rather than technical details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-[#E3EEF5] text-center">
+    <p class="max-w-2xl mx-auto text-lg font-medium text-gray-800">
+      fwbsite is your first step to launching a church website in an
+      affordable way.
+    </p>
+  </section>
+</BaseLayout>
