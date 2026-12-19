@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { title = "fwbsite - Free Will Baptist Web Hosting", description = "Church Websites Made Simple - Spend time on the great commission, not your website." } = Astro.props;
+
+const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonicalUrl = canonicalPath === '/' ? Astro.site!.origin : new URL(canonicalPath, Astro.site).toString();
 ---
 
 <!DOCTYPE html>
@@ -26,6 +29,7 @@ const { title = "fwbsite - Free Will Baptist Web Hosting", description = "Church
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/x-icon" href="/favicon.svg">
   </head>
   <body class="font-sans bg-white text-gray-800">

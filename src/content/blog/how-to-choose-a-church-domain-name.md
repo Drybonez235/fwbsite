@@ -14,7 +14,7 @@ If you are reading this article your deacons or leadership team have pressured y
 
 A domain name is simply a unique name that you reserve on a yearly basis to ensure that people can tie your website to your church. An international organization called ICAAN keeps track of all the domain names and ensures that no two organizations have the same one. That way, when you go to [exampleChurch.com](http://exampleChurch.com), only one website appears with that exact domain name.
 
-The way to register a domain name is through what is called a domain registrar. Some examples include GoDaddy, NameCheap, Cloudflare, among multiple other options. Domain names typically cost between $10–$12 per year although some registrars will up-charge you after an initial promo period. [Read more about that here](/blog/5-website-platform-scams-to-avoid/).
+The way to register a domain name is through what is called a domain registrar. Some examples include GoDaddy, NameCheap, Cloudflare, among multiple other options. Domain names typically cost between $10–$12 per year although some registrars will up-charge you after an initial promo period. [Read more about that here](/blog/5-website-platform-scams-to-avoid).
 
 If you are the pastor of a small church, it is probably best to stick with one of the all-in-one website platforms that bundle your domain with all the tools you need for launching a church website.
 
@@ -30,4 +30,4 @@ I recommend sticking to .org or .net. Both of these endings are common and well 
 
 ## Summary
 
-Overall, picking a domain name is a straight forward process. As long as a domain that matches your church is available, you are not going to regret your decision. If you want to learn more about which domain registrar to choose, [this article has more information on different website platforms](/blog/best-website-platform-for-small-churches/).
+Overall, picking a domain name is a straight forward process. As long as a domain that matches your church is available, you are not going to regret your decision. If you want to learn more about which domain registrar to choose, [this article has more information on different website platforms](/blog/best-website-platform-for-small-churches).

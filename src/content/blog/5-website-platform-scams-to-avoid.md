@@ -84,7 +84,7 @@ Now let's look at the scams.
   </table>
 </div>
 
-Looking for an honest breakdown of what each platform actually costs? Check out our comparison of the [best website platforms for small churches](/blog/best-website-platform-for-small-churches/).
+Looking for an honest breakdown of what each platform actually costs? Check out our comparison of the [best website platforms for small churches](/blog/best-website-platform-for-small-churches).
 
 ## 1. Premium SSL
 
@@ -110,7 +110,7 @@ This is less of a scam and more of a hidden fee. There is a worldwide organizati
 
 There are platforms that allow you to register domains at cost, such as Cloudflare, but Cloudflare is not a platform designed for pastors. However, with the help of AI, Cloudflare is more than capable of serving as your registrar. It just will not be as user-friendly as the other platforms.
 
-Learn more about domains [here](/blog/how-to-get-started-with-a-church-website/).
+Learn more about domains [here](/blog/how-to-get-started-with-a-church-website).
 
 ## 4. Domain Privacy Protections
 
